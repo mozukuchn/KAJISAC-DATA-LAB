@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090d16">
+  <title>KAJISAC DATA LAB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">K</span><span>KAJISAC <b>DATA LAB</b><small>CREATOR INTELLIGENCE</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav active" href="#overview">▦ <span>Overview</span></a>
+      <a class="nav" href="#videos">▤ <span>Video ranking</span></a>
+      <a class="nav" href="#trends">⌁ <span>Trends</span></a>
+      <div class="side-bottom">
+        <div class="api-status"><i id="statusDot"></i><span id="statusText">サンプルデータ表示中</span></div>
+        <button class="side-settings" id="openSettings">⚙ API設定</button>
+        <p>DATA LAB <span>v1.1</span></p>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">YOUTUBE CHANNEL ANALYTICS</div><h1>Channel overview</h1></div>
+        <div class="top-actions"><span class="updated" id="updatedAt">DEMO DATA</span><button class="refresh" id="refreshBtn">↻ <span>更新</span></button></div>
+      </header>
+      <section class="channel-card">
+        <div class="channel-left"><div class="avatar" id="channelAvatar">K</div><div><div class="channel-title" id="channelTitle">カジサック KAJISAC</div><div class="channel-handle">@kajisac <span class="verified">✓</span></div><a href="https://www.youtube.com/@kajisac" target="_blank" rel="noopener">YouTubeチャンネルを開く ↗</a></div></div>
+        <div class="channel-meta"><span class="live-dot"></span><span id="dataLabel">デモ表示 — API接続で実データに切替</span></div>
+      </section>
+      <section class="metrics" id="overview">
+        <article class="metric"><div class="metric-head">登録者数 <span>SUBSCRIBERS</span></div><div class="metric-value" id="subs">—</div><div class="metric-foot">公開チャンネル統計</div></article>
+        <article class="metric"><div class="metric-head">総再生回数 <span>TOTAL VIEWS</span></div><div class="metric-value" id="views">—</div><div class="metric-foot">チャンネル累計</div></article>
+        <article class="metric"><div class="metric-head">公開動画数 <span>VIDEOS</span></div><div class="metric-value" id="videoCount">—</div><div class="metric-foot">公開動画</div></article>
+        <article class="metric accent"><div class="metric-head">取得動画の平均再生数 <span>AVG. VIEWS</span></div><div class="metric-value" id="avgViews">—</div><div class="metric-foot">取得できた動画から算出</div></article>
+      </section>
+      <section class="section-grid" id="trends">
+        <article class="panel chart-panel">
+          <div class="panel-heading"><div><div class="eyebrow">CONTENT PERFORMANCE</div><h2>動画再生数ランキング</h2></div><span class="pill">取得動画内 TOP 8</span></div>
+          <div class="chart-wrap"><canvas id="viewsChart" height="245"></canvas></div>
+          <div class="chart-note">※YouTube Data APIで取得した動画の再生回数。デモ表示中はサンプル値です。</div>
+        </article>
+        <article class="panel summary-panel">
+          <div class="panel-heading"><div><div class="eyebrow">CHANNEL SNAPSHOT</div><h2>チャンネル情報</h2></div><span class="spark">✳</span></div>
+          <div class="snapshot-row"><span>チャンネルID</span><b id="channelId">未取得</b></div>
+          <div class="snapshot-row"><span>開設日</span><b id="createdAt">—</b></div>
+          <div class="snapshot-row"><span>取得動画数</span><b id="fetchedCount">8本</b></div>
+          <div class="snapshot-row"><span>データモード</span><b id="dataMode">DEMO</b></div>
+          <div class="callout"><b>DATA INSIGHT</b><p id="insight">APIを接続すると、取得した動画の中から再生数上位や平均値を自動で集計します。</p></div>
+        </article>
+      </section>
+      <section class="panel videos-panel" id="videos">
+        <div class="panel-heading"><div><div class="eyebrow">VIDEO LIBRARY</div><h2>動画一覧・ランキング</h2></div><div class="sort-wrap"><label for="sortSelect">並び替え</label><select id="sortSelect"><option value="views">再生数順</option><option value="date">新しい順</option><option value="likes">高評価順</option><option value="comments">コメント順</option><option value="likeRate">高評価率順</option><option value="commentRate">コメント率順</option></select></div></div>
+        <div class="filters"><input id="searchVideo" placeholder="動画タイトルを検索" type="search"><select id="period"><option value="0">全期間</option><option value="30">直近30日</option><option value="90">直近90日</option><option value="365">直近1年</option></select><select id="limit"><option value="50">50本取得</option><option value="100">100本取得</option><option value="500">500本取得</option></select><button id="exportCsv">CSV出力</button></div><div id="fetchStatus" role="status"></div><div class="table-scroll"><table><thead><tr><th>#</th><th>動画</th><th>公開日</th><th>再生回数</th><th>高評価</th><th>コメント</th><th>高評価率</th><th>コメント率</th></tr></thead><tbody id="videoRows"></tbody></table></div>
+        <div class="table-foot" id="tableFoot">サンプル動画を表示しています</div>
+      </section>
+      <footer>KAJISAC DATA LAB <span>Unofficial fan-made analytics dashboard · Not affiliated with YouTube or Kajisac</span></footer>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <div class="modal">
+      <button class="close" id="closeSettings">×</button><div class="eyebrow">CONNECT DATA SOURCE</div><h2>YouTube API設定</h2>
+      <p>YouTube Data API v3 のAPIキーを入力すると、カジサックチャンネルの公開データを取得します。</p>
+      <label for="apiKey">Google API Key</label><input id="apiKey" type="password" placeholder="AIza...">
+      <div class="help">APIキーはこのブラウザ内に保存されます。公開サイトで共通利用する場合は、サーバー側でAPIキーを管理する方式への変更を推奨します。</div>
+      <button class="primary" id="saveKey">保存してデータ取得</button>
+      <button class="text-button" id="clearKey">キーを削除してデモ表示に戻す</button>
+      <a class="api-link" href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">YouTube Data API v3 を有効にする ↗</a>
+      <div class="error" id="errorMsg"></div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body></html>
